@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPulse Pro</title>
+    <script>
+      window.tailwind = {
+        config: {
+          darkMode: 'class'
+        }
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.35);
+            --shadow-strong: 0 18px 40px rgba(2, 6, 23, 0.55);
+            --border-soft: rgba(148, 163, 184, 0.15);
+            --border-strong: rgba(148, 163, 184, 0.25);
+        }
+        * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        body { font-family: 'Manrope', sans-serif; letter-spacing: -0.01em; }
+        h1, h2, h3, .title-shadow { font-family: 'Sora', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); }
+        .dark-glass { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); }
+        .animated-bg {
+            background: radial-gradient(1200px 800px at 10% 10%, rgba(37,99,235,0.18), transparent 60%),
+                        radial-gradient(1200px 800px at 90% 20%, rgba(14,116,144,0.18), transparent 60%),
+                        linear-gradient(120deg, #0b0f1a, #0f1f2e, #0c3b3a, #1b2a5b, #0b0f1a);
+            background-size: 400% 400%;
+            animation: bgShift 18s ease infinite;
+        }
+        .app-shell.light.animated-bg {
+            background: radial-gradient(1100px 700px at 10% 10%, rgba(59,130,246,0.35), transparent 55%),
+                        radial-gradient(1100px 700px at 85% 15%, rgba(14,116,144,0.30), transparent 55%),
+                        radial-gradient(900px 700px at 50% 90%, rgba(99,102,241,0.28), transparent 60%),
+                        linear-gradient(120deg, #f4f7ff, #e9f1ff, #e8f8ff, #f4f7ff);
+            background-size: 260% 260%;
+            animation: lightShift 14s ease-in-out infinite;
+        }
+        @keyframes lightShift {
+            0% { background-position: 0% 40%; }
+            50% { background-position: 100% 60%; }
+            100% { background-position: 0% 40%; }
+        }
+        @keyframes bgShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .title-shadow {
+            text-shadow: 0 6px 18px rgba(37, 99, 235, 0.35), 0 2px 6px rgba(0,0,0,0.45);
+        }
+        .app-shell { background-attachment: fixed; }
+        .app-sidebar {
+            background: linear-gradient(180deg, rgba(15,23,42,0.92), rgba(15,23,42,0.86));
+            backdrop-filter: blur(14px);
+            box-shadow: var(--shadow-strong);
+            border-right: 1px solid var(--border-strong);
+        }
+        .app-shell.light .app-sidebar {
+            background: rgba(248, 250, 252, 0.95);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+            border-right: 1px solid rgba(148, 163, 184, 0.25);
+        }
+        .app-header {
+            background: rgba(15,23,42,0.6);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .app-shell.light .app-header {
+            background: rgba(248, 250, 252, 0.75);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+        }
+        .app-shell.light .dark\:bg-slate-900 { background-color: #ffffff !important; }
+        .app-shell.light .dark\:bg-slate-800 { background-color: #f8fafc !important; }
+        .app-shell.light .dark\:bg-slate-800\/50 { background-color: rgba(248,250,252,0.8) !important; }
+        .app-shell.light .dark\:text-white { color: #0f172a !important; }
+        .app-shell.light .dark\:text-slate-400 { color: #64748b !important; }
+        .app-shell.light .dark\:text-slate-300 { color: #475569 !important; }
+        .app-shell.light .dark\:border-slate-800 { border-color: rgba(148,163,184,0.25) !important; }
+        .app-shell.light .dark\:border-slate-700 { border-color: rgba(148,163,184,0.25) !important; }
+        .auth-shell.light {
+            background: linear-gradient(120deg, #f8fafc, #eef2ff, #f0f9ff);
+        }
+        .auth-shell.light .auth-title { color: #0f172a; }
+        .auth-shell.light .auth-subtitle { color: #475569; }
+        .auth-shell.light .auth-body { color: #475569; }
+        .auth-shell.light .auth-card {
+            background: #ffffff;
+            border-color: rgba(148,163,184,0.25);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.10);
+        }
+        .auth-shell.light .auth-right p { color: #64748b; }
+        .auth-shell.dark .auth-body { color: #e2e8f0; }
+        .auth-shell.dark .auth-subtitle { color: #e2e8f0; }
+        .auth-shell.dark .auth-card { background: rgba(15, 23, 42, 0.7); }
+        .auth-shell.dark .auth-card .auth-body { color: #e5e7eb; }
+        .auth-shell.dark .auth-card h3 { color: #f8fafc; }
+        .auth-shell.dark .auth-card .font-black { color: #f8fafc; }
+        .auth-shell.dark .auth-card .font-bold { color: #f1f5f9; }
+        .auth-shell.dark .auth-title { color: #f8fafc; }
+        .app-nav-button {
+            position: relative;
+            overflow: hidden;
+        }
+        .app-nav-button::before {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 8px;
+            bottom: 8px;
+            width: 4px;
+            background: #3b82f6;
+            border-radius: 999px;
+            opacity: 0;
+            transition: opacity 200ms ease;
+        }
+        .app-nav-button[data-active="true"]::before { opacity: 1; }
+        input, select, button {
+            transition: box-shadow 200ms ease, transform 200ms ease;
+        }
+        input:focus, select:focus {
+            box-shadow: 0 0 0 2px rgba(59,130,246,0.25), 0 10px 30px rgba(2,6,23,0.35);
+        }
+        .hover-zoom {
+            transition: transform 220ms ease, box-shadow 220ms ease;
+        }
+        .hover-zoom:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+        }
+        .sidebar-anim {
+            transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: width;
+        }
+        .sidebar-anim * {
+            backface-visibility: hidden;
+        }
+    </style>
+</head>
+<body class="animated-bg text-slate-900 transition-colors duration-300">
+    <div id="root"></div>
+    <script type="module" src="/index.jsx"></script>
+</body>
+</html>
